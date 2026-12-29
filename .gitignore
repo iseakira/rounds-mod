@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+# ゲーム本体・他MODのDLLは再配布しない
+*.dll

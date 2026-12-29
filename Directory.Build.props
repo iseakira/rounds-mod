@@ -1,0 +1,9 @@
+<Project>
+  <!-- 環境ごとの差分は Local.props.user(git管理外)で上書きする -->
+  <PropertyGroup>
+    <RoundsDir>C:\Program Files (x86)\Steam\steamapps\common\ROUNDS</RoundsDir>
+    <ProfileName>ru2</ProfileName>
+    <ProfilesRoot>$(APPDATA)\r2modmanPlus-local\ROUNDS\profiles</ProfilesRoot>
+  </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)Local.props.user" Condition="Exists('$(MSBuildThisFileDirectory)Local.props.user')" />
+</Project>

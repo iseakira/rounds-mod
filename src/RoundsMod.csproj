@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>RoundsMod</AssemblyName>
+    <RootNamespace>RoundsMod</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version>0.1.0</Version>
+    <Managed>$(RoundsDir)\ROUNDS_Data\Managed</Managed>
+    <BepInExDir>$(ProfilesRoot)\$(ProfileName)\BepInEx</BepInExDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(Managed)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(Managed)\UnityEngine*.dll" Private="false" />
+    <Reference Include="$(Managed)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(Managed)\PhotonUnityNetworking.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\core\BepInEx.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\plugins\willis81808-UnboundLib\UnboundLib.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- dotnet build -p:Deploy=true のときだけプロファイルへコピーする -->
+  <Target Name="DeployToProfile" AfterTargets="Build" Condition="'$(Deploy)' == 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BepInExDir)\plugins\RoundsMod" />
+    <Message Importance="high" Text="Deployed to $(BepInExDir)\plugins\RoundsMod" />
+  </Target>
+</Project>
